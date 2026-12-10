@@ -22,6 +22,7 @@ pub async fn list(
     Extension(user): Extension<NotesUser>,
     Query(q): Query<ListNotesQuery>,
 ) -> Result<Json<Value>> {
+    crate::services::demo::ensure_seed(&state, user.id).await;
     let notes = note_service::list_notes(&state, user.id, q)
         .await
         .map_err(NotesError::Internal)?;

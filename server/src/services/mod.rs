@@ -1,5 +1,6 @@
 pub mod backlink_service;
 pub mod content_files;
+pub mod demo;
 pub mod label_service;
 pub mod markdown_service;
 pub mod note_service;

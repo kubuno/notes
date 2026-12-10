@@ -8,6 +8,10 @@ pub struct Settings {
     pub database: DatabaseSettings,
     pub notes:    NotesSettings,
     pub logging:  LoggingSettings,
+    /// Demo mode (env `KUBUNO_DEMO_MODE`, set by the core on a public demo):
+    /// sample notes are created per user on first access.
+    #[serde(default)]
+    pub demo_mode: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -101,6 +105,12 @@ impl Settings {
                 .separator("__")
                 .try_parsing(true),
         );
+
+        // Demo switch handed down by the core (1 / true / yes / on).
+        if let Ok(v) = std::env::var("KUBUNO_DEMO_MODE") {
+            let on = matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "yes" | "on");
+            builder = builder.set_override("demo_mode", on)?;
+        }
 
         builder.build()?.try_deserialize()
     }

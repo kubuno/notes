@@ -18,6 +18,7 @@ pub async fn list(
     State(state): State<AppState>,
     Extension(user): Extension<NotesUser>,
 ) -> Result<Json<Value>> {
+    crate::services::demo::ensure_seed(&state, user.id).await;
     let notebooks = notebook_service::list_notebooks(&state.db, user.id)
         .await
         .map_err(NotesError::Internal)?;

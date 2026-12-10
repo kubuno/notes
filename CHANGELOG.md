@@ -9,6 +9,10 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+
+- **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). Notes only talks to the core, so nothing is disabled; each user gets, on first access, a "Demo" notebook with a few fictional notes and a checklist (example.com and example.org data only).
+
 ## [0.1.9] - 2026-12-10
 
 ### Fixed
