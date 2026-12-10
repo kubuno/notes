@@ -9,6 +9,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-10
+
 ### Fixed
 
 - **Notes could not reach the file store on a default install.** Reading or
@@ -199,7 +201,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Default application background token aligned with the core (`--body-bg` `#f8fafd`). Only
   visible when the module runs standalone: inside the shell the active theme sets it.
 
-[Unreleased]: https://github.com/kubuno/notes/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/kubuno/notes/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/kubuno/notes/releases/tag/v0.1.9
 [0.1.8]: https://github.com/kubuno/notes/releases/tag/v0.1.8
 [0.1.7]: https://github.com/kubuno/notes/releases/tag/v0.1.7
 [0.1.6]: https://github.com/kubuno/notes/releases/tag/v0.1.6
