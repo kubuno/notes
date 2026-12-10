@@ -14,6 +14,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 - **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). Notes only talks to the core, so nothing is disabled; each user gets, on first access, a "Demo" notebook with a few fictional notes and a checklist (example.com and example.org data only).
 
 ### Fixed
+- Creating a note inside a notebook no longer fails with an internal error: the notebook note-count update reused a SQL placeholder, which the portable database layer rejects. This also made the demo sample notes impossible to create. The demo seeding error log now includes the full cause.
 - `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
 
 ## [0.1.9] - 2026-12-10
@@ -87,6 +88,7 @@ number at release time, and CI publishes that section as the GitHub Release note
   RUSTSEC-2024-0421 through its domain-name parser, which accepted Punycode
   labels that decode to plain ASCII - a mismatch an attacker can use to make two
   different names look like one.
+
 
 ## [0.1.8] - 2026-09-18
 

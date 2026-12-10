@@ -137,14 +137,16 @@ pub async fn delete_notebook(db: &DbPool, id: Uuid, owner_id: Uuid) -> Result<bo
 /// so the count change reaches the delta feed. Runs on the caller's transaction.
 pub async fn adjust_note_count(tx: &mut DbTx, notebook_id: Uuid, delta: i64) -> Result<(), sqlx::Error> {
     let seq = sync::next_notebook_seq(tx).await?;
+    // `delta` is bound twice (as i32, the column type): the placeholders of the portable SQL layer must
+    // each appear exactly once, in ascending order, so `$1` cannot be reused.
     // CASE keeps the count non-negative on every engine (GREATEST/MAX are spelled
     // differently across the three).
     tx.execute(
         "UPDATE notes.notebooks \
-         SET note_count = CASE WHEN note_count + $1 < 0 THEN 0 ELSE note_count + $1 END, \
-             change_seq = $2 \
-         WHERE id = $3",
-        params![delta, seq, notebook_id],
+         SET note_count = CASE WHEN note_count + $1 < 0 THEN 0 ELSE note_count + $2 END, \
+             change_seq = $3 \
+         WHERE id = $4",
+        params![delta as i32, delta as i32, seq, notebook_id],
     )
     .await?;
     Ok(())

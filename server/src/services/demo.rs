@@ -45,7 +45,7 @@ pub async fn ensure_seed(state: &AppState, user_id: Uuid) {
         return;
     }
     if let Err(e) = seed(state, user_id).await {
-        tracing::error!(error = %e, user_id = %user_id, "Demo sample notes could not be created");
+        tracing::error!(error = %format!("{e:#}"), user_id = %user_id, "Demo sample notes could not be created");
     }
 }
 
